@@ -1,0 +1,153 @@
+{
+  "name": "local-next-edit-harness",
+  "displayName": "Local Next Edit Harness",
+  "description": "VSCode harness for running a local next-edit autocomplete model.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.110.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "watch": "tsc -w -p tsconfig.json",
+    "test": "vitest run",
+    "check": "npm run build && npm run test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/petergmurphy/Context-MCP.git"
+  },
+  "keywords": [
+    "vscode",
+    "extension",
+    "autocomplete",
+    "llm",
+    "local"
+  ],
+  "bugs": {
+    "url": "https://github.com/petergmurphy/Context-MCP/issues"
+  },
+  "homepage": "https://github.com/petergmurphy/Context-MCP#readme",
+  "contributes": {
+    "commands": [
+      {
+        "command": "localNextEdit.startBackend",
+        "title": "Local Next Edit: Start local model"
+      },
+      {
+        "command": "localNextEdit.stopBackend",
+        "title": "Local Next Edit: Stop local model"
+      },
+      {
+        "command": "localNextEdit.showDebugInfo",
+        "title": "Local Next Edit: Show autocomplete debug info"
+      }
+    ],
+    "configuration": {
+      "title": "Local Next Edit",
+      "properties": {
+        "localNextEdit.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable local next-edit inline completions."
+        },
+        "localNextEdit.modelPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path or Hugging Face identifier for the local next-edit model."
+        },
+        "localNextEdit.pythonPath": {
+          "type": "string",
+          "default": "python3",
+          "description": "Python executable used to launch the local backend process."
+        },
+        "localNextEdit.backendScript": {
+          "type": "string",
+          "default": "",
+          "description": "Optional path to a custom backend script. Defaults to the bundled Python backend."
+        },
+        "localNextEdit.device": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "cpu",
+            "cuda",
+            "mps"
+          ],
+          "default": "auto",
+          "description": "Device passed to the local backend."
+        },
+        "localNextEdit.additionalArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Extra arguments appended when spawning the backend script."
+        },
+        "localNextEdit.debounceMs": {
+          "type": "number",
+          "default": 180,
+          "minimum": 0,
+          "description": "Delay before sending an autocomplete request after typing."
+        },
+        "localNextEdit.requestTimeoutMs": {
+          "type": "number",
+          "default": 1500,
+          "minimum": 100,
+          "description": "Timeout for a single backend autocomplete request."
+        },
+        "localNextEdit.maxContextFiles": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "description": "Reserved for future multi-file context; set to 0 for the current implementation."
+        },
+        "localNextEdit.maxRecentChanges": {
+          "type": "number",
+          "default": 12,
+          "minimum": 0,
+          "description": "How many recent edit snippets to include in the prompt."
+        },
+        "localNextEdit.maxNewTokens": {
+          "type": "number",
+          "default": 128,
+          "minimum": 1,
+          "description": "Maximum number of tokens the backend may generate per request."
+        },
+        "localNextEdit.windowRadius": {
+          "type": "number",
+          "default": 10,
+          "minimum": 1,
+          "description": "How many lines above and below the cursor to rewrite."
+        },
+        "localNextEdit.maxChangedCharacters": {
+          "type": "number",
+          "default": 800,
+          "minimum": 1,
+          "description": "Reject suggestions that rewrite more than this many characters."
+        },
+        "localNextEdit.debug": {
+          "type": "boolean",
+          "default": false,
+          "description": "Log prompt and backend debug information to the output channel."
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.2",
+    "@types/vscode": "^1.110.0",
+    "typescript": "^6.0.2",
+    "vitest": "^4.1.2"
+  }
+}
